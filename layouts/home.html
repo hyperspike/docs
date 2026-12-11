@@ -1,6 +1,9 @@
 {{ define "main" }}
-<main id="main" class="wrap home">
+<div class="home-head"><div class="wrap">
   <h1>{{ .Title }}</h1>
+  <p>Guides and reference for our open source Kubernetes projects.</p>
+</div></div>
+<main id="main" class="wrap home">
   {{- range hugo.Data.projects.project }}
   <section>
     <h2><a href="{{ printf "/%s/" .name | relURL }}">{{ .name }}</a></h2>

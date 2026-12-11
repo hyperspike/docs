@@ -23,13 +23,13 @@
   {{- with resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
-  {{- with resources.Get "js/copy.js" | minify | fingerprint }}
+  {{- range slice "js/copy.js" "js/search.js" }}{{ with resources.Get . | minify | fingerprint }}
   <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
-  {{- end }}
+  {{- end }}{{ end }}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header wrap">
+  <header class="site-header"><div class="wrap">
     <a class="wordmark" href="{{ "/" | relURL }}">{{ partial "mark.html" . }}Hyperspike Docs</a>
     <nav aria-label="Main">
       {{- $section := .Section }}
@@ -38,7 +38,14 @@
       {{- end }}
       <a href="https://hyperspike.io/">hyperspike.io</a>
     </nav>
-  </header>
+    <search class="search" id="search" data-index="{{ "index.json" | relURL }}" data-project="{{ .Section }}" hidden>
+      <input type="search" id="search-input" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+      <div class="search-panel" id="search-panel" hidden>
+        <p id="search-status" role="status"></p>
+        <ul id="search-results"></ul>
+      </div>
+    </search>
+  </div></header>
   {{ block "main" . }}{{ end }}
   <footer class="site-footer">
     <div class="wrap">

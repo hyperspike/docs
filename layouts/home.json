@@ -1,0 +1,26 @@
+{{- /* One entry for each heading: p project, t page title, h heading, u URL, x text. */ -}}
+{{- $entries := slice -}}
+{{- range site.Pages -}}
+  {{- if partial "repo-path.html" . -}}
+    {{- $page := . -}}
+    {{- $title := partial "title.html" . -}}
+    {{- $marked := replaceRE `(<h[1-6] id=)` "\x00$1" .Content -}}
+    {{- range split $marked "\x00" -}}
+      {{- $id := "" -}}{{- $heading := "" -}}{{- $body := . -}}
+      {{- with findRESubmatch `(?s)^<h([1-6]) id="?([^">]+)"?[^>]*>(.*?)</h[1-6]>` . 1 -}}
+        {{- $m := index . 0 -}}
+        {{- $body = strings.TrimPrefix (index $m 0) $body -}}
+        {{- if ne (index $m 1) "1" -}}
+          {{- $id = index $m 2 -}}{{- $heading = index $m 3 | plainify | htmlUnescape -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $text := replaceRE `(</(?:td|th|p|li|pre)>|<br ?/?>)` " $1" $body | plainify | htmlUnescape -}}
+      {{- $text = replaceRE `\s+` " " $text | strings.TrimSpace -}}
+      {{- if or $text $heading -}}
+        {{- $url := $page.RelPermalink -}}{{- with $id }}{{ $url = printf "%s#%s" $url . }}{{ end -}}
+        {{- $entries = $entries | append (dict "p" $page.Section "t" $title "h" $heading "u" $url "x" $text) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $entries | jsonify -}}

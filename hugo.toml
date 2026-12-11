@@ -4,6 +4,10 @@ title = 'Hyperspike Docs'
 disableKinds = ['taxonomy', 'term', 'rss']
 enableRobotsTXT = true
 
+# index.json is the search index, read by assets/js/search.js.
+[outputs]
+  home = ['html', 'json']
+
 [params]
   description = 'Documentation for valkey-operator, forge-operator and pivot.'
 

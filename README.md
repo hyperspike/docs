@@ -18,6 +18,7 @@ hugo server   # preview at http://localhost:1313
 - `hugo.toml`: which files are published, and where
 - `data/projects.toml`: the menu. A new page is listed under "More" until it's added here. Removing or renaming a page that's listed here fails the build, so update this file too.
 - `layouts/_markup/render-link.html`: turns relative links into links to pages here, or to GitHub for files that aren't published. A link to a missing file prints a warning.
+- `layouts/home.json`: the search index, with one entry for each heading. `assets/js/search.js` downloads it when someone uses the search box, and searches it in their browser.
 
 GitHub Actions publishes the site on each push to `main`, and once a day to pick up changes in the projects. To publish sooner, run the `pages` workflow by hand. GitHub turns off the daily run after 60 days without activity in this repository; turn it back on from the Actions tab.
 
