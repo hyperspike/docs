@@ -4,7 +4,17 @@
 name = 'valkey-operator'
 summary = 'Deploy and manage Valkey clusters on Kubernetes.'
 [[project.group]]
-pages = ['debugging', 'signing']
+title = 'Start here'
+pages = ['getting-started', 'installation', 'signing']
+[[project.group]]
+title = 'Configuring a cluster'
+pages = ['storage', 'tls', 'network-policies', 'scheduling']
+[[project.group]]
+title = 'Running a cluster'
+pages = ['rollouts', 'hibernation', 'monitoring', 'stream-consumer-groups']
+[[project.group]]
+title = 'Contributing'
+pages = ['development', 'debugging']
 
 [[project]]
 name = 'forge-operator'

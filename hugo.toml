@@ -36,12 +36,12 @@ enableRobotsTXT = true
     files = ['**/docs/**.png', '**/docs/**.svg']
 
   [[module.mounts]]
-    source = 'src/valkey-operator/README.md'
+    source = 'src/valkey-operator/docs/README.md'
     target = 'content/valkey-operator/_index.md'
   [[module.mounts]]
     source = 'src/valkey-operator/docs'
     target = 'content/valkey-operator'
-    files = ['debugging.md', 'signing.md']
+    files = ['! README.md', '! ROADMAP.md', '! design/**', '! img/**']
 
   [[module.mounts]]
     source = 'src/forge-operator/docs/README.md'
