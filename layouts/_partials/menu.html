@@ -1,0 +1,23 @@
+{{- $page := . -}}
+{{- $root := .FirstSection -}}
+{{- $listed := slice $root.RelPermalink -}}
+{{- range where hugo.Data.projects.project "name" .Section }}
+<ul><li><a href="{{ $root.RelPermalink }}"{{ if eq $root $page }} aria-current="page"{{ end }}>Overview</a></li></ul>
+{{- range .group }}
+{{- with .title }}<p>{{ . }}</p>{{ end }}
+<ul>
+  {{- range .pages }}
+  {{- $path := printf "/%s/%s" $page.Section . }}
+  {{- with site.GetPage $path }}{{ $listed = $listed | append .RelPermalink }}
+  <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ partial "title.html" . }}</a></li>
+  {{- else }}{{ errorf "data/projects.toml lists %s, which doesn't exist" $path }}{{ end }}
+  {{- end }}
+</ul>
+{{- end }}
+{{- end }}
+{{- $more := slice }}
+{{- range where site.Pages "Section" .Section }}{{ if not (in $listed .RelPermalink) }}{{ $more = $more | append . }}{{ end }}{{ end }}
+{{- with $more }}
+<p>More</p>
+<ul>{{ range . }}<li><a href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ partial "title.html" . }}</a></li>{{ end }}</ul>
+{{- end }}

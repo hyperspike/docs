@@ -1,0 +1,18 @@
+{{- /* Relative links work as they do on GitHub: to a page here if there is one, otherwise to the file on GitHub. */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- $source := partial "repo-path.html" .Page -}}
+{{- if and $source (not $url.IsAbs) (not $url.Host) $url.Path -}}
+  {{- $target := path.Join (path.Dir $source) $url.Path -}}
+  {{- $pages := partialCached "page-index.html" site -}}
+  {{- with index $pages $target -}}
+    {{- $href = . -}}
+  {{- else -}}
+    {{- $parts := split $target "/" -}}
+    {{- if not (fileExists (path.Join "src" $target)) }}{{ warnf "%s links to %s, which doesn't exist" $source $.Destination }}{{ end -}}
+    {{- $href = printf "https://github.com/hyperspike/%s/blob/main/%s" (index $parts 0) (delimit (after 1 $parts) "/") -}}
+  {{- end -}}
+  {{- with $url.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

@@ -1,0 +1,39 @@
+# The menu. Paths are relative to each project's section.
+# Pages missing from here still build, and are listed under "More".
+[[project]]
+name = 'valkey-operator'
+summary = 'Deploy and manage Valkey clusters on Kubernetes.'
+[[project.group]]
+pages = ['debugging', 'signing']
+
+[[project]]
+name = 'forge-operator'
+summary = 'Run Gitea or Forgejo on Kubernetes, and manage what is inside it.'
+[[project.group]]
+title = 'Start here'
+pages = ['getting-started', 'installation', 'signing', 'architecture']
+[[project.group]]
+title = 'Running an instance'
+pages = ['gitea/exposing', 'gitea/database', 'gitea/configuration', 'gitea/pods', 'gitea/security', 'gitea/backup-restore', 'gitea/monitoring', 'gitea/forgejo', 'gitea/upgrading']
+[[project.group]]
+title = 'Object storage'
+pages = ['object-storage', 'object-storage/aws', 'object-storage/gcp', 'object-storage/azure']
+[[project.group]]
+title = "Managing what's inside"
+pages = ['resources/users', 'resources/orgs', 'resources/repos', 'resources/actions', 'resources/runners', 'resources/woodpecker', 'resources/oauthapps', 'resources/external']
+[[project.group]]
+title = 'Single sign-on'
+pages = ['resources/auth', 'resources/sso/oidc', 'resources/sso/oauth2', 'resources/sso/auth0', 'resources/sso/authentik', 'resources/sso/entra-id', 'resources/sso/gitlab', 'resources/sso/google', 'resources/sso/keycloak', 'resources/sso/okta', 'resources/sso/zitadel']
+[[project.group]]
+title = 'Reference'
+pages = ['reference/api', 'reference/conditions', 'troubleshooting', 'development']
+
+[[project]]
+name = 'pivot'
+summary = 'Take a Kubernetes cluster to self-hosted GitOps with one command.'
+[[project.group]]
+title = 'Start here'
+pages = ['prerequisites', 'tutorial', 'workflow', 'security-model']
+[[project.group]]
+title = 'Operating'
+pages = ['day-2', 'upgrading', 'disaster-recovery', 'teardown', 'roadmap']

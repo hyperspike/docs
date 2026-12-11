@@ -1,0 +1,7 @@
+{{- /* Every project page's permalink, keyed by its repo-path. */ -}}
+{{- $pages := dict -}}
+{{- range site.Pages -}}
+  {{- $link := .RelPermalink -}}
+  {{- with partial "repo-path.html" . -}}{{- $pages = merge $pages (dict . $link) -}}{{- end -}}
+{{- end -}}
+{{- return $pages -}}

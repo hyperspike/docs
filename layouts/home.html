@@ -1,0 +1,11 @@
+{{ define "main" }}
+<main id="main" class="wrap home">
+  <h1>{{ .Title }}</h1>
+  {{- range hugo.Data.projects.project }}
+  <section>
+    <h2><a href="{{ printf "/%s/" .name | relURL }}">{{ .name }}</a></h2>
+    <p>{{ .summary }}</p>
+  </section>
+  {{- end }}
+</main>
+{{ end }}
