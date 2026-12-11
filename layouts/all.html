@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="wrap docs">
+  <nav class="menu" aria-label="{{ .Section }}">
+    <details class="menu-small"><summary>{{ .Section }} pages</summary>{{ partial "menu.html" . }}</details>
+    <div class="menu-wide">{{ partial "menu.html" . }}</div>
+  </nav>
+  <main id="main" class="prose">
+    {{ .Content }}
+    {{- with partial "repo-path.html" . }}{{ $parts := split . "/" }}
+    <p class="edit"><a href="https://github.com/hyperspike/{{ index $parts 0 }}/blob/main/{{ delimit (after 1 $parts) "/" }}">This page on GitHub</a></p>
+    {{- end }}
+  </main>
+  {{- if in .TableOfContents "<li>" }}
+  <aside class="toc"><p>On this page</p>{{ .TableOfContents }}</aside>
+  {{- end }}
+</div>
+{{ end }}

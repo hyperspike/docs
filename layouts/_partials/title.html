@@ -1,0 +1,6 @@
+{{- /* Project docs have no front matter, so the title is the first heading. */ -}}
+{{- $title := .Title -}}
+{{- if partial "repo-path.html" . -}}
+  {{- with findRESubmatch `(?m)^# +(.+?)\s*$` .RawContent 1 -}}{{- $title = index . 0 1 | markdownify | plainify | htmlUnescape -}}{{- end -}}
+{{- end -}}
+{{- return $title -}}

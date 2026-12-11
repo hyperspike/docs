@@ -1,0 +1,13 @@
+{{- $url := urls.Parse .Destination -}}
+{{- $src := .Destination -}}
+{{- $size := "" -}}
+{{- $source := partial "repo-path.html" .Page -}}
+{{- if and $source (not $url.IsAbs) -}}
+  {{- $target := path.Join "src" (path.Dir $source) $url.Path -}}
+  {{- with resources.Get $target -}}
+    {{- $src = .RelPermalink -}}
+    {{- if ne .MediaType.SubType "svg" }}{{ $size = printf ` width="%d" height="%d"` .Width .Height }}{{ end -}}
+  {{- else }}{{ warnf "%s shows %s, which doesn't exist" $source $.Destination }}{{ end -}}
+{{- end -}}
+<a class="image" href="{{ $src | safeURL }}"><img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ $size | safeHTMLAttr }} loading="lazy"></a>
+{{- /**/ -}}

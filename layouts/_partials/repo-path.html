@@ -1,0 +1,7 @@
+{{- /* The path of a page's file under src/, such as pivot/docs/day-2.md. Empty for this site's own pages. */ -}}
+{{- $path := "" -}}
+{{- with .File -}}
+  {{- $f := replace .Filename "\\" "/" -}}
+  {{- if in $f "/src/" -}}{{- $path = index (last 1 (split $f "/src/")) 0 -}}{{- end -}}
+{{- end -}}
+{{- return $path -}}
