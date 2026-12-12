@@ -6,7 +6,7 @@ The docs themselves live in each project's repository, so edit them there:
 
 | Site | Source |
 |---|---|
-| `/valkey-operator/` | [`README.md`](https://github.com/hyperspike/valkey-operator/blob/main/README.md) and `docs/` |
+| `/valkey-operator/` | [`docs/`](https://github.com/hyperspike/valkey-operator/tree/main/docs) |
 | `/forge-operator/` | [`docs/`](https://github.com/hyperspike/forge-operator/tree/main/docs) |
 | `/pivot/` | [`README.md`](https://github.com/hyperspike/pivot/blob/main/README.md), `TUTORIAL.md` and `docs/` |
 
