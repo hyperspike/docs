@@ -9,7 +9,7 @@ enableRobotsTXT = true
   home = ['html', 'json']
 
 [params]
-  description = 'Documentation for valkey-operator, forge-operator and pivot.'
+  description = 'Documentation for valkey-operator, forge-operator, pivot and crucible.'
 
 # The generated API reference uses <br /> in its tables.
 [markup.goldmark.renderer]
@@ -64,3 +64,11 @@ enableRobotsTXT = true
     source = 'src/pivot/docs'
     target = 'content/pivot'
     files = ['! README.md', '*.md']
+
+  [[module.mounts]]
+    source = 'src/crucible/docs/README.md'
+    target = 'content/crucible/_index.md'
+  [[module.mounts]]
+    source = 'src/crucible/docs'
+    target = 'content/crucible'
+    files = ['! README.md', '! self-managed.md', '! img/**']

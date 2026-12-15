@@ -8,10 +8,10 @@ title = 'Start here'
 pages = ['getting-started', 'installation', 'signing']
 [[project.group]]
 title = 'Configuring a cluster'
-pages = ['storage', 'tls', 'network-policies', 'scheduling']
+pages = ['configuration', 'storage', 'authentication', 'users', 'tls', 'network-policies', 'service-mesh', 'scheduling']
 [[project.group]]
 title = 'Running a cluster'
-pages = ['rollouts', 'hibernation', 'monitoring', 'stream-consumer-groups']
+pages = ['rollouts', 'backups', 'pausing', 'hibernation', 'monitoring', 'stream-consumer-groups']
 [[project.group]]
 title = 'Contributing'
 pages = ['development', 'debugging']
@@ -30,7 +30,7 @@ title = 'Object storage'
 pages = ['object-storage', 'object-storage/aws', 'object-storage/gcp', 'object-storage/azure']
 [[project.group]]
 title = "Managing what's inside"
-pages = ['resources/users', 'resources/orgs', 'resources/repos', 'resources/actions', 'resources/runners', 'resources/woodpecker', 'resources/oauthapps', 'resources/external']
+pages = ['resources/users', 'resources/orgs', 'resources/repos', 'resources/actions', 'resources/runners', 'resources/woodpecker', 'gitea/agents', 'resources/oauthapps', 'resources/external']
 [[project.group]]
 title = 'Single sign-on'
 pages = ['resources/auth', 'resources/sso/oidc', 'resources/sso/oauth2', 'resources/sso/auth0', 'resources/sso/authentik', 'resources/sso/entra-id', 'resources/sso/gitlab', 'resources/sso/google', 'resources/sso/keycloak', 'resources/sso/okta', 'resources/sso/zitadel']
@@ -47,3 +47,16 @@ pages = ['prerequisites', 'tutorial', 'workflow', 'security-model']
 [[project.group]]
 title = 'Operating'
 pages = ['day-2', 'upgrading', 'disaster-recovery', 'teardown', 'roadmap']
+
+[[project]]
+name = 'crucible'
+summary = 'Create Kubernetes clusters across clouds, then let each one manage its own cloud resources.'
+[[project.group]]
+title = 'Start here'
+pages = ['architecture', 'hub-bootstrap', 'workload-bootstrap']
+[[project.group]]
+title = 'Clouds'
+pages = ['aws', 'gcp', 'azure', 'digitalocean']
+[[project.group]]
+title = 'Reference'
+pages = ['resources', 'providers']
