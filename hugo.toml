@@ -9,7 +9,7 @@ enableRobotsTXT = true
   home = ['html', 'json']
 
 [params]
-  description = 'Documentation for valkey-operator, forge-operator, pivot, crucible and gitdb.'
+  description = 'Documentation for valkey-operator, forge-operator, pivot, crucible, gitdb and Hagane.'
 
 # The generated API reference uses <br /> in its tables.
 [markup.goldmark.renderer]
@@ -82,3 +82,12 @@ enableRobotsTXT = true
     source = 'src/gitdb/docs'
     target = 'content/gitdb'
     files = ['getting-started.md', 'installation.md', 'signing.md', 'ops/*.md', 'security/*.md']
+
+  # Hagane: the guides and the reference, not the design, roadmap, research or spikes.
+  [[module.mounts]]
+    source = 'src/hagane/docs/README.md'
+    target = 'content/hagane/_index.md'
+  [[module.mounts]]
+    source = 'src/hagane/docs'
+    target = 'content/hagane'
+    files = ['installation.md', 'signing.md', 'guides/*.md', 'reference/*.md']

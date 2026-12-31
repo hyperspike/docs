@@ -79,3 +79,19 @@ pages = ['ops/monitoring', 'ops/runbooks']
 [[project.group]]
 title = 'Security'
 pages = ['security/threat-model', 'security/audit']
+
+[[project]]
+name = 'hagane'
+summary = 'A software forge for teams whose code agents write: repositories, reviews, Actions, packages and a code graph, on gitdb.'
+[[project.group]]
+title = 'Start here'
+pages = ['guides/demo', 'installation', 'signing', 'guides/hags']
+[[project.group]]
+title = 'Operating'
+pages = ['guides/upgrades', 'guides/maintenance', 'guides/backup-restore', 'guides/air-gapped', 'guides/support-bundle', 'guides/licence']
+[[project.group]]
+title = 'Actions'
+pages = ['guides/actions-oidc', 'guides/actions-artifacts', 'guides/actions-cache', 'guides/runner-autoscaling', 'guides/actions-lint', 'guides/actions-lockfiles', 'guides/deployments']
+[[project.group]]
+title = 'Repositories and packages'
+pages = ['guides/lfs', 'guides/registry', 'guides/approval-rules', 'reference/export-format']
