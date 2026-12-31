@@ -9,7 +9,7 @@ enableRobotsTXT = true
   home = ['html', 'json']
 
 [params]
-  description = 'Documentation for valkey-operator, forge-operator, pivot and crucible.'
+  description = 'Documentation for valkey-operator, forge-operator, pivot, crucible and gitdb.'
 
 # The generated API reference uses <br /> in its tables.
 [markup.goldmark.renderer]
@@ -72,3 +72,13 @@ enableRobotsTXT = true
     source = 'src/crucible/docs'
     target = 'content/crucible'
     files = ['! README.md', '! self-managed.md', '! img/**']
+
+  # Only the user-facing pages: the design, build plan, milestones, research and test results
+  # stay in the repository.
+  [[module.mounts]]
+    source = 'src/gitdb/docs/README.md'
+    target = 'content/gitdb/_index.md'
+  [[module.mounts]]
+    source = 'src/gitdb/docs'
+    target = 'content/gitdb'
+    files = ['getting-started.md', 'installation.md', 'signing.md', 'ops/*.md', 'security/*.md']

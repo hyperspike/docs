@@ -60,3 +60,22 @@ pages = ['aws', 'gcp', 'azure', 'digitalocean']
 [[project.group]]
 title = 'Reference'
 pages = ['resources', 'providers']
+
+[[project]]
+name = 'gitdb'
+summary = 'Distributed Git storage: replicated repositories, with their refs in PostgreSQL.'
+[[project.group]]
+title = 'Start here'
+pages = ['getting-started', 'installation', 'signing', 'ops/kubernetes']
+[[project.group]]
+title = 'Operating'
+pages = ['ops/nodes-and-routers', 'ops/disk-loss', 'ops/backup-restore', 'ops/pg-pitr', 'ops/maintenance', 'ops/mirrors', 'ops/secret-scanning', 'ops/repo-incarnation', 'ops/erasure']
+[[project.group]]
+title = 'Keys and identity'
+pages = ['ops/keys-and-certificates', 'ops/disk-encryption', 'ops/federated-identity']
+[[project.group]]
+title = 'Monitoring'
+pages = ['ops/monitoring', 'ops/runbooks']
+[[project.group]]
+title = 'Security'
+pages = ['security/threat-model', 'security/audit']
