@@ -11,6 +11,7 @@ The docs themselves live in each project's repository, so edit them there:
 | `/pivot/` | [`README.md`](https://github.com/hyperspike/pivot/blob/main/README.md), `TUTORIAL.md` and `docs/` |
 | `/crucible/` | [`docs/`](https://github.com/hyperspike/crucible/tree/main/docs) |
 | `/gitdb/` | [`docs/`](https://github.com/hyperspike/gitdb/tree/main/docs) |
+| `/hagane/` | [`docs/`](https://github.com/hyperspike/hagane/tree/main/docs) |
 
 ```sh
 ./fetch.sh    # get the latest docs into src/
