@@ -81,7 +81,7 @@ enableRobotsTXT = true
   [[module.mounts]]
     source = 'src/gitdb/docs'
     target = 'content/gitdb'
-    files = ['getting-started.md', 'installation.md', 'signing.md', 'ops/*.md', 'security/*.md']
+    files = ['getting-started.md', 'installation.md', 'operator.md', 'signing.md', 'ops/*.md', 'security/*.md']
 
   # Only the guides and reference: the design, roadmap, research and spikes stay in the repository.
   [[module.mounts]]
